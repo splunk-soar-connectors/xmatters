@@ -28,12 +28,8 @@ class ListGroupsParams(Params):
     status: str | None = Param(
         description="Status of the group", value_list=["", "ACTIVE", "INACTIVE"]
     )
-    embed_observers: bool | None = Param(
-        description="Includes a list of observers for a group"
-    )
-    embed_supervisors: bool | None = Param(
-        description="Includes a list of supervisors for a group"
-    )
+    embed_observers: bool | None = Param(description="Includes a list of observers for a group")
+    embed_supervisors: bool | None = Param(description="Includes a list of supervisors for a group")
 
 
 class LinksOutput(ActionOutput):
@@ -54,9 +50,7 @@ class DataOutput(ActionOutput):
     id: str = OutputField(example_values=["c1ae941e-5742-407d-a88d-cbc4dbbc60ae"])
     name: str = OutputField(example_values=["Scenario Administrator"])
     description: str = OutputField(
-        example_values=[
-            "Users with the ability to add, edit, view, and remove any Scenario."
-        ]
+        example_values=["Users with the ability to add, edit, view, and remove any Scenario."]
     )
 
 
@@ -129,9 +123,7 @@ class ListGroupsSummary(ActionOutput):
     render_as="table",
     summary_type=ListGroupsSummary,
 )
-def list_groups(
-    params: ListGroupsParams, asset: Asset, soar: SOARClient
-) -> list[ListGroupsOutput]:
+def list_groups(params: ListGroupsParams, asset: Asset, soar: SOARClient) -> list[ListGroupsOutput]:
     query = {}
     embeds = []
     if params.embed_observers:

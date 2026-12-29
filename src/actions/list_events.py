@@ -24,15 +24,9 @@ from .common import (
 
 
 class ListEventsParams(Params):
-    property_name: str | None = Param(
-        description="Comma-separated list of property names"
-    )
-    property_value: str | None = Param(
-        description="Comma-separated list of property values"
-    )
-    offset: int | None = Param(
-        description="Number of items to skip before returning results"
-    )
+    property_name: str | None = Param(description="Comma-separated list of property names")
+    property_value: str | None = Param(description="Comma-separated list of property values")
+    offset: int | None = Param(description="Number of items to skip before returning results")
     limit: int | None = Param(description="The number of items to return")
     status: str | None = Param(
         description="Status of the event",
@@ -44,9 +38,7 @@ class ListEventsParams(Params):
         description="A date in UTC Format for the start of a time range to search",
         alias="from",
     )
-    to: str | None = Param(
-        description="A date in UTC Format for the end of a time range to search"
-    )
+    to: str | None = Param(description="A date in UTC Format for the end of a time range to search")
     page_uri: str | None = Param(description="URI For the page")
 
 
@@ -79,15 +71,11 @@ class SubmitterOutput(ActionOutput):
     lastName: str = OutputField(example_values=["Edwards"])
     links: LinksOutput
     recipientType: str = OutputField(example_values=["PERSON"])
-    targetName: str = OutputField(
-        cef_types=["xmatters target name"], example_values=["test_user"]
-    )
+    targetName: str = OutputField(cef_types=["xmatters target name"], example_values=["test_user"])
 
 
 class DataOutput(ActionOutput):
-    incident: str = OutputField(
-        column_name="Incident", example_values=["INCIDENT_ID-2094001"]
-    )
+    incident: str = OutputField(column_name="Incident", example_values=["INCIDENT_ID-2094001"])
     eventId: str = OutputField(
         column_name="Event ID",
         cef_types=["xmatters event id"],
@@ -112,9 +100,7 @@ class DataOutput(ActionOutput):
     overrideDeviceRestrictions: bool = OutputField(example_values=["False", "True"])
     plan: PlanOutput
     relatedIncident: RelatedincidentOutput
-    requestId: str = OutputField(
-        example_values=["0bbbb7f2-e24c-43b7-ba45-49e20a1189a8"]
-    )
+    requestId: str = OutputField(example_values=["0bbbb7f2-e24c-43b7-ba45-49e20a1189a8"])
     requirePhonePassword: bool = OutputField(example_values=["False", "True"])
     responseCountsEnabled: bool = OutputField(example_values=[False, True])
     submitter: SubmitterOutput
@@ -130,9 +116,7 @@ class ListEventsOutput(ActionOutput):
 
 class ListEventsSummary(ActionOutput):
     events_returned: float | None = OutputField(example_values=[5])
-    next_page: str | None = OutputField(
-        example_values=["/api/xm/1/events?offset=4&limit=4"]
-    )
+    next_page: str | None = OutputField(example_values=["/api/xm/1/events?offset=4&limit=4"])
 
 
 @app.action(
@@ -143,9 +127,7 @@ class ListEventsSummary(ActionOutput):
     render_as="table",
     summary_type=ListEventsSummary,
 )
-def list_events(
-    params: ListEventsParams, asset: Asset, soar: SOARClient
-) -> ListEventsOutput:
+def list_events(params: ListEventsParams, asset: Asset, soar: SOARClient) -> ListEventsOutput:
     endpoint = "/api/xm/1/events"
     if params.page_uri:
         endpoint = page_endpoint(asset, params.page_uri, endpoint)
@@ -153,9 +135,7 @@ def list_events(
     else:
         query = {}
         property_name = (
-            normalize_csv_filter(params.property_name)
-            if params.property_name is not None
-            else None
+            normalize_csv_filter(params.property_name) if params.property_name is not None else None
         )
         property_value = (
             normalize_csv_filter(params.property_value)
@@ -179,9 +159,7 @@ def list_events(
     payload = xmatters_request(asset, "GET", endpoint, params=query)
     links = payload.get("links") or {}
     soar.set_summary(
-        ListEventsSummary(
-            events_returned=payload.get("count"), next_page=links.get("next")
-        )
+        ListEventsSummary(events_returned=payload.get("count"), next_page=links.get("next"))
     )
     soar.set_message("Events retrieved successfully")
     return build_output(ListEventsOutput, payload)

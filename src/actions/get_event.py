@@ -22,16 +22,10 @@ from .common import build_output, xmatters_request
 
 
 class GetEventParams(Params):
-    event_id: str = Param(
-        description="Event ID", primary=True, cef_types=["xmatters event id"]
-    )
+    event_id: str = Param(description="Event ID", primary=True, cef_types=["xmatters event id"])
     embed_recipients: bool | None = Param(description="Embed Recipients", default=False)
-    embed_response_options: bool | None = Param(
-        description="Embed Response Options", default=False
-    )
-    targeted: bool | None = Param(
-        description="Return directly targeted recipients", default=False
-    )
+    embed_response_options: bool | None = Param(description="Embed Response Options", default=False)
+    targeted: bool | None = Param(description="Return directly targeted recipients", default=False)
 
 
 class FormOutput(ActionOutput):
@@ -64,9 +58,7 @@ class ResponseOptionOutput(ActionOutput):
     action: str = OutputField(example_values=["STOP_NOTIFYING_TARGET"])
     allowComments: bool
     contribution: str = OutputField(example_values=["POSITIVE"])
-    description: str = OutputField(
-        example_values=["Engage with this incident as a resolver"]
-    )
+    description: str = OutputField(example_values=["Engage with this incident as a resolver"])
     id: str = OutputField(example_values=["94ae0b60-f841-4307-b37b-73c5639c2ef3"])
     joinConference: bool = OutputField(example_values=[False, True])
     number: float = OutputField(example_values=[1])
@@ -86,9 +78,7 @@ class RecipientOutput(ActionOutput):
     recipientType: str = OutputField(example_values=["PERSON"])
     site: SiteOutput
     status: str = OutputField(example_values=["ACTIVE"])
-    targetName: str = OutputField(
-        cef_types=["xmatters target name"], example_values=["cdatem"]
-    )
+    targetName: str = OutputField(cef_types=["xmatters target name"], example_values=["cdatem"])
     targeted: bool = OutputField(example_values=[True, False])
     timezone: str = OutputField(example_values=["US/Eastern"])
     webLogin: str = OutputField(example_values=["rFS77u2l"])
@@ -116,9 +106,7 @@ class SubmitterOutput(ActionOutput):
     lastName: str = OutputField(example_values=["Edwards"])
     links: LinksOutput
     recipientType: str = OutputField(example_values=["PERSON"])
-    targetName: str = OutputField(
-        cef_types=["xmatters target name"], example_values=["test_user"]
-    )
+    targetName: str = OutputField(cef_types=["xmatters target name"], example_values=["test_user"])
 
 
 class VoicemailoptionsOutput(ActionOutput):
@@ -128,9 +116,7 @@ class VoicemailoptionsOutput(ActionOutput):
 
 
 class GetEventOutput(ActionOutput):
-    incident: str = OutputField(
-        column_name="Incident", example_values=["INCIDENT_ID-2094001"]
-    )
+    incident: str = OutputField(column_name="Incident", example_values=["INCIDENT_ID-2094001"])
     eventId: str = OutputField(
         column_name="Event ID",
         cef_types=["xmatters event id"],
@@ -166,9 +152,7 @@ class GetEventOutput(ActionOutput):
 
 
 class GetEventSummary(ActionOutput):
-    event_id: str | None = OutputField(
-        example_values=["3f48d1f6-a897-4132-9272-f2bc945adb68"]
-    )
+    event_id: str | None = OutputField(example_values=["3f48d1f6-a897-4132-9272-f2bc945adb68"])
 
 
 @app.action(

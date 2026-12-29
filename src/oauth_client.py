@@ -32,9 +32,7 @@ def migrate_legacy_oauth_state(asset):
     legacy_token = current_state.get("oauth_token") or legacy_state.get("oauth_token")
     if isinstance(legacy_token, str):
         try:
-            legacy_token = json.loads(
-                encryption_helper.decrypt(legacy_token, auth_state.asset_id)
-            )
+            legacy_token = json.loads(encryption_helper.decrypt(legacy_token, auth_state.asset_id))
         except Exception:
             # If the old token cannot be decoded (for example, after an asset ID
             # change), let the normal credential flow request a fresh token.
@@ -45,13 +43,9 @@ def migrate_legacy_oauth_state(asset):
 
     legacy_token = dict(legacy_token)
     if "expires_at" not in legacy_token:
-        retrieval_time = current_state.get("retrieval_time") or legacy_state.get(
-            "retrieval_time"
-        )
+        retrieval_time = current_state.get("retrieval_time") or legacy_state.get("retrieval_time")
         try:
-            retrieved = datetime.strptime(retrieval_time, "%Y-%m-%dT%H:%M:%SZ").replace(
-                tzinfo=UTC
-            )
+            retrieved = datetime.strptime(retrieval_time, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
             legacy_token["expires_at"] = retrieved.timestamp() + int(
                 legacy_token.get("expires_in") or 0
             )

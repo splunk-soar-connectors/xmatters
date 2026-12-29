@@ -19,9 +19,7 @@ from .common import build_output, xmatters_request
 
 
 class UpdateEventParams(Params):
-    event_id: str = Param(
-        description="Event ID", primary=True, cef_types=["xmatters event id"]
-    )
+    event_id: str = Param(description="Event ID", primary=True, cef_types=["xmatters event id"])
     status: str = Param(
         description="Status of the event",
         value_list=["ACTIVE", "SUSPENDED", "TERMINATED"],
@@ -64,9 +62,7 @@ class RecipientOutput(ActionOutput):
     recipientType: str = OutputField(example_values=["PERSON"])
     site: SiteOutput
     status: str = OutputField(example_values=["ACTIVE"])
-    targetName: str = OutputField(
-        cef_types=["xmatters target name"], example_values=["bafflac"]
-    )
+    targetName: str = OutputField(cef_types=["xmatters target name"], example_values=["bafflac"])
     targeted: bool = OutputField(example_values=[True, False])
     timezone: str = OutputField(example_values=["US/Eastern"])
     webLogin: str = OutputField(example_values=["u1GJtIPc"])
@@ -94,23 +90,17 @@ class SubmitterOutput(ActionOutput):
     lastName: str = OutputField(example_values=["Edwards"])
     links: LinksOutput
     recipientType: str = OutputField(example_values=["PERSON"])
-    targetName: str = OutputField(
-        cef_types=["xmatters target name"], example_values=["test_user"]
-    )
+    targetName: str = OutputField(cef_types=["xmatters target name"], example_values=["test_user"])
 
 
 class UpdateEventOutput(ActionOutput):
-    incident: str = OutputField(
-        column_name="Incident", example_values=["INCIDENT_ID-2132003"]
-    )
+    incident: str = OutputField(column_name="Incident", example_values=["INCIDENT_ID-2132003"])
     eventId: str = OutputField(
         column_name="Event ID",
         cef_types=["xmatters event id"],
         example_values=["2132003"],
     )
-    status: str = OutputField(
-        column_name="Updated Status", example_values=["SUSPENDED"]
-    )
+    status: str = OutputField(column_name="Updated Status", example_values=["SUSPENDED"])
     bypassPhoneIntro: bool = OutputField(example_values=["False", "True"])
     created: str = OutputField(example_values=["2017-06-12T20:49:46.860+0000"])
     escalationOverride: bool = OutputField(example_values=["False", "True"])
@@ -130,9 +120,7 @@ class UpdateEventOutput(ActionOutput):
 
 
 class UpdateEventSummary(ActionOutput):
-    event_id: str | None = OutputField(
-        example_values=["3f48d1f6-a897-4132-9272-f2bc945adb68"]
-    )
+    event_id: str | None = OutputField(example_values=["3f48d1f6-a897-4132-9272-f2bc945adb68"])
 
 
 @app.action(
@@ -143,9 +131,7 @@ class UpdateEventSummary(ActionOutput):
     render_as="table",
     summary_type=UpdateEventSummary,
 )
-def update_event(
-    params: UpdateEventParams, asset: Asset, soar: SOARClient
-) -> UpdateEventOutput:
+def update_event(params: UpdateEventParams, asset: Asset, soar: SOARClient) -> UpdateEventOutput:
     payload = xmatters_request(
         asset,
         "POST",

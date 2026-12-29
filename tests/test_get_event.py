@@ -141,10 +141,7 @@ def test_get_event_embeds_requested_resources(monkeypatch):
     )
 
     endpoint, _kwargs, _headers, _auth = FakeClient.instances[-1].calls[0]
-    assert (
-        endpoint
-        == "/api/xm/1/events/evt-2?targeted=True&embed=recipients,responseOptions"
-    )
+    assert endpoint == "/api/xm/1/events/evt-2?targeted=True&embed=recipients,responseOptions"
 
 
 def test_get_event_uses_sdk_oauth_state_for_password_grant(monkeypatch):

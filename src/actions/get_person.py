@@ -32,9 +32,7 @@ class GetUserParams(Params):
 
 
 class LinksOutput(ActionOutput):
-    self: str = OutputField(
-        example_values=["/api/xm/1/sites/98084ccd-5779-41d5-b76e-7a2c6e74b257"]
-    )
+    self: str = OutputField(example_values=["/api/xm/1/sites/98084ccd-5779-41d5-b76e-7a2c6e74b257"])
 
 
 class DataOutput(ActionOutput):
@@ -86,9 +84,7 @@ class GetUserOutput(ActionOutput):
 
 
 class GetPersonSummary(ActionOutput):
-    person_id: str | None = OutputField(
-        example_values=["059c47aa-4951-46d7-bc68-073e73c900e6"]
-    )
+    person_id: str | None = OutputField(example_values=["059c47aa-4951-46d7-bc68-073e73c900e6"])
 
 
 @app.action(

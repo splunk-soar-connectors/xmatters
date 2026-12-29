@@ -26,12 +26,8 @@ class CreateEventParams(Params):
         description="The Form UUID", primary=True, cef_types=["xmatters form uuid"]
     )
     recipients: str = Param(description="Comma-separated list of user names")
-    properties: str | None = Param(
-        description="A JSON object of property names and values"
-    )
-    callbacks: str | None = Param(
-        description="The list of Event Update Callback Objects"
-    )
+    properties: str | None = Param(description="A JSON object of property names and values")
+    callbacks: str | None = Param(description="The list of Event Update Callback Objects")
     priority: str | None = Param(
         description="The priority of the event",
         value_list=["", "LOW", "MEDIUM", "HIGH"],
@@ -61,9 +57,7 @@ class CreateEventSummary(ActionOutput):
     summary_type=CreateEventSummary,
     verbose='See <a href=\\"https://help.xmatters.com/OnDemand/xmodwelcome/communicationplanbuilder/appendixrestapi.htm?cshid=apiPOSTtrigger#POSTtrigger\\">this link</a> for more information on the parameters. The input expects the actual string literal representations of their respective fields. Lists need to be enclosed in square braces, objects in curly braces, etc.',
 )
-def initiate_event(
-    params: CreateEventParams, asset: Asset, soar: SOARClient
-) -> CreateEventOutput:
+def initiate_event(params: CreateEventParams, asset: Asset, soar: SOARClient) -> CreateEventOutput:
     """Create an xMatters event using the legacy trigger endpoint."""
     endpoint = (
         "/reapi/2015-04-01/forms/"
@@ -71,9 +65,7 @@ def initiate_event(
         + "/triggers"
     )
     body = {
-        "recipients": [
-            {"targetName": target.strip()} for target in params.recipients.split(",")
-        ]
+        "recipients": [{"targetName": target.strip()} for target in params.recipients.split(",")]
     }
     for name in ("properties", "callbacks", "conferences", "responses"):
         value = getattr(params, name)
@@ -81,9 +73,7 @@ def initiate_event(
             try:
                 body[name] = json.loads(value)
             except (TypeError, json.JSONDecodeError) as exc:
-                raise ActionFailure(
-                    f"Unable to parse parameter '{name}' as JSON"
-                ) from exc
+                raise ActionFailure(f"Unable to parse parameter '{name}' as JSON") from exc
     if params.priority is not None:
         body["priority"] = params.priority
 

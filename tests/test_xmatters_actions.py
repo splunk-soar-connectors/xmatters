@@ -115,13 +115,9 @@ def test_list_people_builds_search_and_page_queries(asset, monkeypatch):
     monkeypatch.setattr(
         list_people,
         "xmatters_request",
-        lambda *args, **kwargs: (
-            calls.append((args, kwargs)) or {"count": 0, "data": []}
-        ),
+        lambda *args, **kwargs: calls.append((args, kwargs)) or {"count": 0, "data": []},
     )
-    params = list_people.ListUsersParams(
-        search="Alice, Bob", embed_roles=True, offset=2, limit=5
-    )
+    params = list_people.ListUsersParams(search="Alice, Bob", embed_roles=True, offset=2, limit=5)
     list_people.list_people.__wrapped__(params, asset, FakeSoar())
     assert calls[0][1]["params"] == {
         "search": "Alice,Bob",
@@ -130,9 +126,7 @@ def test_list_people_builds_search_and_page_queries(asset, monkeypatch):
         "limit": 5,
     }
 
-    unsafe = list_people.ListUsersParams(
-        page_uri="https://elsewhere.invalid/api/xm/1/people"
-    )
+    unsafe = list_people.ListUsersParams(page_uri="https://elsewhere.invalid/api/xm/1/people")
     with pytest.raises(ValueError, match="configured xMatters API origin"):
         list_people.list_people.__wrapped__(unsafe, asset, FakeSoar())
 
@@ -142,9 +136,7 @@ def test_list_events_maps_property_filters_and_time_range(asset, monkeypatch):
     monkeypatch.setattr(
         list_events,
         "xmatters_request",
-        lambda *args, **kwargs: (
-            calls.append((args, kwargs)) or {"count": 0, "data": []}
-        ),
+        lambda *args, **kwargs: calls.append((args, kwargs)) or {"count": 0, "data": []},
     )
     params = list_events.ListEventsParams(
         property_name="priority,,service",
@@ -172,9 +164,7 @@ def test_list_groups_maps_embed_filters_and_rows(asset, monkeypatch):
     monkeypatch.setattr(
         list_groups,
         "xmatters_request",
-        lambda *args, **kwargs: (
-            calls.append((args, kwargs)) or {"data": [{"id": "group-1"}]}
-        ),
+        lambda *args, **kwargs: calls.append((args, kwargs)) or {"data": [{"id": "group-1"}]},
     )
     output = list_groups.list_groups.__wrapped__(
         list_groups.ListGroupsParams(search_group="Security", embed_observers=True),
@@ -192,8 +182,7 @@ def test_get_oncall_validates_timeframe_and_returns_rows(asset, monkeypatch):
         get_oncall_user,
         "xmatters_request",
         lambda *args, **kwargs: (
-            calls.append((args, kwargs))
-            or {"data": [{"members": {"count": 1}, "start": "start"}]}
+            calls.append((args, kwargs)) or {"data": [{"members": {"count": 1}, "start": "start"}]}
         ),
     )
     output = get_oncall_user.get_oncall_user.__wrapped__(
@@ -211,9 +200,7 @@ def test_get_oncall_validates_timeframe_and_returns_rows(asset, monkeypatch):
     }
     assert output[0].start == "start"
 
-    invalid = get_oncall_user.GetOncallUserParams(
-        groups="platform", **{"from": "start"}
-    )
+    invalid = get_oncall_user.GetOncallUserParams(groups="platform", **{"from": "start"})
     with pytest.raises(ActionFailure, match="both from and to"):
         get_oncall_user.get_oncall_user.__wrapped__(invalid, asset, FakeSoar())
     assert len(calls) == 1
@@ -222,9 +209,7 @@ def test_get_oncall_validates_timeframe_and_returns_rows(asset, monkeypatch):
         groups="platform", members_per_shift=0
     )
     with pytest.raises(ActionFailure, match="integer value from 1 to 100"):
-        get_oncall_user.get_oncall_user.__wrapped__(
-            invalid_member_count, asset, FakeSoar()
-        )
+        get_oncall_user.get_oncall_user.__wrapped__(invalid_member_count, asset, FakeSoar())
     assert len(calls) == 1
 
 
@@ -237,7 +222,5 @@ def test_make_request_rejects_absolute_url_before_httpx_client(asset, monkeypatc
         http_method="GET", endpoint="https://example.invalid/api/xm/1/events"
     )
 
-    with pytest.raises(
-        ValueError, match="endpoint must be a relative xMatters API path"
-    ):
+    with pytest.raises(ValueError, match="endpoint must be a relative xMatters API path"):
         make_request.make_request.__wrapped__(params, asset)

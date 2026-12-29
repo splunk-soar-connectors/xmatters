@@ -57,25 +57,20 @@ def _fetch_password_grant(asset, client, oauth_client):
             headers={"Content-Type": "application/x-www-form-urlencoded"},
         )
     except httpx.HTTPError as error:
-        raise ActionFailure(
-            "Could not complete the xMatters OAuth token request."
-        ) from error
+        raise ActionFailure("Could not complete the xMatters OAuth token request.") from error
 
     try:
         response.raise_for_status()
     except httpx.HTTPStatusError as error:
         details = _safe_vendor_error_details(response, asset)
         raise ActionFailure(
-            "xMatters OAuth token request failed with HTTP "
-            f"{response.status_code}{details}"
+            f"xMatters OAuth token request failed with HTTP {response.status_code}{details}"
         ) from error
 
     try:
         token_payload = response.json()
     except (TypeError, ValueError) as error:
-        raise ActionFailure(
-            "The xMatters OAuth token endpoint returned invalid JSON."
-        ) from error
+        raise ActionFailure("The xMatters OAuth token endpoint returned invalid JSON.") from error
 
     try:
         token = OAuthToken.model_validate(token_payload)
@@ -122,9 +117,7 @@ def authenticated_request(
         )
 
     if asset.client_id and oauth:
-        auth = _build_sdk_oauth_bearer_auth(
-            asset, client, verify_ssl=verify_ssl, timeout=timeout
-        )
+        auth = _build_sdk_oauth_bearer_auth(asset, client, verify_ssl=verify_ssl, timeout=timeout)
         try:
             response = client.request(
                 method,
@@ -158,9 +151,7 @@ def authenticated_request(
         # OAuthBearerAuth already refreshes and retries a 401 when possible.
         # A remaining 401 gets at most one xMatters password-grant retry.
         if response.status_code == 401:
-            oauth_client = _oauth_client(
-                asset, client, verify_ssl=verify_ssl, timeout=timeout
-            )
+            oauth_client = _oauth_client(asset, client, verify_ssl=verify_ssl, timeout=timeout)
             _fetch_password_grant(asset, client, oauth_client)
             auth = OAuthBearerAuth(oauth_client)
             try:
@@ -242,9 +233,7 @@ def _safe_vendor_error_details(response, asset):
         oauth_state = asset.auth_state.get_all().get("oauth") or {}
         token = oauth_state.get("token") if isinstance(oauth_state, dict) else None
         if isinstance(token, dict):
-            sensitive_values.extend(
-                token.get(field) for field in ("access_token", "refresh_token")
-            )
+            sensitive_values.extend(token.get(field) for field in ("access_token", "refresh_token"))
     except (AttributeError, TypeError):
         pass
 
@@ -269,9 +258,7 @@ def _safe_vendor_error_details(response, asset):
     return f" ({'; '.join(details)})" if details else ""
 
 
-def xmatters_request(
-    asset, method, endpoint, *, params=None, json_body=None, oauth=True
-):
+def xmatters_request(asset, method, endpoint, *, params=None, json_body=None, oauth=True):
     url = _with_query(endpoint, params or {})
     headers = {"Content-Type": "application/json"}
     with httpx.Client(base_url=asset.base_url.rstrip("/"), timeout=30.0) as client:

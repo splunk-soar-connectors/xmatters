@@ -35,9 +35,7 @@ class GetOncallUserParams(Params):
         description="Date time value in UTC format (Eg. 2022-01-01T03:00:00Z)",
         alias="from",
     )
-    to: str | None = Param(
-        description="Date time value in UTC format (Eg. 2022-01-01T04:00:00Z)"
-    )
+    to: str | None = Param(description="Date time value in UTC format (Eg. 2022-01-01T04:00:00Z)")
     embed_shift: bool | None = Param(description="Includes shift details")
     embed_owner: bool | None = Param(description="Includes members owner details")
 
@@ -107,9 +105,7 @@ class MemberOutput(ActionOutput):
     timezone: str = OutputField(example_values=["US/Eastern"])
     webLogin: str = OutputField(example_values=["LR5dbyEu"])
     firstName: str = OutputField(example_values=["xHarrison"])
-    targetName: str = OutputField(
-        cef_types=["xmatters target name"], example_values=["hbored"]
-    )
+    targetName: str = OutputField(cef_types=["xmatters target name"], example_values=["hbored"])
     licenseType: str = OutputField(example_values=["FULL_USER"])
     whenCreated: str = OutputField(example_values=["2021-07-01T06:19:56.439Z"])
     whenUpdated: str = OutputField(example_values=["2021-07-01T06:19:56.439Z"])
@@ -119,9 +115,7 @@ class MemberOutput(ActionOutput):
     created: str = OutputField(example_values=["2021-07-01T06:19:56.439Z"])
     groupType: str = OutputField(example_values=["ON_CALL"])
     description: str = OutputField(
-        example_values=[
-            "Example group showing rotating daytime, evening and weekend shifts"
-        ]
+        example_values=["Example group showing rotating daytime, evening and weekend shifts"]
     )
     observedByAll: bool = OutputField(example_values=[True])
     allowDuplicates: bool = OutputField(example_values=[True])
@@ -170,9 +164,7 @@ class GetOncallUserOutput(ActionOutput):
     group_name: str | None = OutputField(
         column_name="Group Name", example_values=["Service-Team-1"]
     )
-    shift_name: str | None = OutputField(
-        column_name="Shift Name", example_values=["Default Shift"]
-    )
+    shift_name: str | None = OutputField(column_name="Shift Name", example_values=["Default Shift"])
     shift_starts: str | None = OutputField(
         column_name="Shift Starts (GMT)",
         example_values=["2021-12-28T08:00:00Z"],
@@ -215,12 +207,9 @@ def get_oncall_user(
     if bool(params.from_) != bool(params.to):
         raise ActionFailure("Please provide both from and to value for timeframe")
     if params.members_per_shift is not None and (
-        not params.members_per_shift.is_integer()
-        or not 1 <= params.members_per_shift <= 100
+        not params.members_per_shift.is_integer() or not 1 <= params.members_per_shift <= 100
     ):
-        raise ActionFailure(
-            "Please provide an integer value from 1 to 100 for members_per_shift"
-        )
+        raise ActionFailure("Please provide an integer value from 1 to 100 for members_per_shift")
 
     embeds = []
     if params.embed_shift:
@@ -281,9 +270,7 @@ def get_oncall_user(
 
     members_links = (rows[0].get("members") or {}).get("links") or {}
     soar.set_summary(
-        GetOncallUserSummary(
-            next_page=members_links.get("next"), num_of_shifts=shift_count
-        )
+        GetOncallUserSummary(next_page=members_links.get("next"), num_of_shifts=shift_count)
     )
     soar.set_message("Successfully retrieved who is on call")
     return build_output(GetOncallUserOutput, table_rows)

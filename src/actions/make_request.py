@@ -40,10 +40,7 @@ def _make_request_endpoint(endpoint):
         decoded_path = fully_decoded_path
     if (
         "\\" in decoded_path
-        or any(
-            ord(character) < 0x20 or ord(character) == 0x7F
-            for character in decoded_path
-        )
+        or any(ord(character) < 0x20 or ord(character) == 0x7F for character in decoded_path)
         or any(part.split(";", 1)[0] in {".", ".."} for part in decoded_path.split("/"))
     ):
         raise ValueError("endpoint path contains an invalid path segment")
@@ -71,9 +68,7 @@ def _parse_query_parameters(query_parameters):
         try:
             extra = json.loads(query_parameters)
         except json.JSONDecodeError as error:
-            raise ActionFailure(
-                "query_parameters must be a JSON object or query string"
-            ) from error
+            raise ActionFailure("query_parameters must be a JSON object or query string") from error
         if not isinstance(extra, dict):
             raise ActionFailure("query_parameters must be a JSON object")
         return list(extra.items())

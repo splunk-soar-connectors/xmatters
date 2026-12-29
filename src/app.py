@@ -19,14 +19,10 @@ logger = getLogger()
 
 
 class Asset(BaseAsset):
-    base_url: str = AssetField(
-        description="Base url, e.g. https://my-company.xmatters.com"
-    )
+    base_url: str = AssetField(description="Base url, e.g. https://my-company.xmatters.com")
     username: str = AssetField(description="Username")
     password: str = AssetField(description="Password", sensitive=True)
-    client_id: str | None = AssetField(
-        description="Client ID. OAuth will be preferred if provided"
-    )
+    client_id: str | None = AssetField(description="Client ID. OAuth will be preferred if provided")
 
 
 app = App(

@@ -31,31 +31,21 @@ class ListUsersParams(Params):
     embed_roles: bool | None = Param(
         description="Include a list of each users' roles", default=False
     )
-    property_name: str | None = Param(
-        description="Comma-separated list of property names"
-    )
-    property_value: str | None = Param(
-        description="Comma-separated list of property values"
-    )
-    offset: int | None = Param(
-        description="Number of items to skip before returning results"
-    )
+    property_name: str | None = Param(description="Comma-separated list of property names")
+    property_value: str | None = Param(description="Comma-separated list of property values")
+    offset: int | None = Param(description="Number of items to skip before returning results")
     limit: int | None = Param(description="The number of items to return")
     page_uri: str | None = Param(description="URI For the page")
 
 
 class LinksOutput(ActionOutput):
-    self: str = OutputField(
-        example_values=["/api/xm/1/people?search=Ben+Natalie&offset=0&limit=4"]
-    )
+    self: str = OutputField(example_values=["/api/xm/1/people?search=Ben+Natalie&offset=0&limit=4"])
 
 
 class DataOutput(ActionOutput):
     lastName: str = OutputField(column_name="Last Name", example_values=["Afflac"])
     firstName: str = OutputField(column_name="First Name", example_values=["xBen"])
-    id: str = OutputField(
-        column_name="ID", example_values=["059c47aa-4951-46d7-bc68-073e73c900e6"]
-    )
+    id: str = OutputField(column_name="ID", example_values=["059c47aa-4951-46d7-bc68-073e73c900e6"])
     targetName: str = OutputField(
         column_name="Target Name",
         cef_types=["xmatters target name"],
@@ -85,9 +75,7 @@ class ListUsersOutput(ActionOutput):
 
 class ListPeopleSummary(ActionOutput):
     people_returned: float | None = OutputField(example_values=[2])
-    next_page: str | None = OutputField(
-        example_values=["/api/xm/1/people?offset=4&limit=4"]
-    )
+    next_page: str | None = OutputField(example_values=["/api/xm/1/people?offset=4&limit=4"])
 
 
 @app.action(
@@ -98,9 +86,7 @@ class ListPeopleSummary(ActionOutput):
     render_as="table",
     summary_type=ListPeopleSummary,
 )
-def list_people(
-    params: ListUsersParams, asset: Asset, soar: SOARClient
-) -> ListUsersOutput:
+def list_people(params: ListUsersParams, asset: Asset, soar: SOARClient) -> ListUsersOutput:
     endpoint = "/api/xm/1/people"
     if params.page_uri:
         endpoint = page_endpoint(asset, params.page_uri, endpoint)
@@ -112,9 +98,7 @@ def list_people(
         if params.embed_roles:
             query["embed"] = "roles"
         property_name = (
-            normalize_csv_filter(params.property_name)
-            if params.property_name is not None
-            else None
+            normalize_csv_filter(params.property_name) if params.property_name is not None else None
         )
         property_value = (
             normalize_csv_filter(params.property_value)
@@ -132,9 +116,7 @@ def list_people(
     payload = xmatters_request(asset, "GET", endpoint, params=query)
     links = payload.get("links") or {}
     soar.set_summary(
-        ListPeopleSummary(
-            people_returned=payload.get("count"), next_page=links.get("next")
-        )
+        ListPeopleSummary(people_returned=payload.get("count"), next_page=links.get("next"))
     )
     soar.set_message("Users retrieved successfully")
     return build_output(ListUsersOutput, payload)
