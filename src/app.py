@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from soar_sdk.app import App
-from soar_sdk.asset import BaseAsset, AssetField
+from soar_sdk.asset import AssetField, BaseAsset
 from soar_sdk.logging import getLogger
 
 logger = getLogger()
@@ -39,7 +39,6 @@ app = App(
 )
 
 from . import actions  # noqa: F401
-
 
 if __name__ == "__main__":
     app.cli()

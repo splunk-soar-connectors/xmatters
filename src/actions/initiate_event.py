@@ -13,10 +13,12 @@
 # limitations under the License.
 import json
 import urllib.parse
+
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import ActionOutput, OutputField
 from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
+
 from ..app import Asset, app
 from .common import build_output, xmatters_request
 
