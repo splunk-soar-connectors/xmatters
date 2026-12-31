@@ -14,15 +14,17 @@
 """Action modules registered with the xMatters SOAR app."""
 
 from . import connectivity as test_connectivity
-from . import get_event
-from . import update_event
-from . import get_person
-from . import initiate_event
-from . import list_people
-from . import list_events
-from . import list_groups
-from . import get_oncall_user
-from . import make_request
+from . import (
+    get_event,
+    get_oncall_user,
+    get_person,
+    initiate_event,
+    list_events,
+    list_groups,
+    list_people,
+    make_request,
+    update_event,
+)
 
 __all__ = [
     "get_event",
